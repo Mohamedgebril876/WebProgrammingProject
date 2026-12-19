@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forma — Calculator &amp; Converter</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1><img src="mark.svg" alt="" width="36" height="36">Forma</h1>
+    <nav aria-label="Tools">
+      <button aria-controls="calculator" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></svg>
+        Calculator
+      </button>
+      <button aria-controls="converter" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></svg>
+        Converter
+      </button>
+    </nav>
+    <div class="tools">
+      <button id="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">
+        <svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M9 15h6"/></svg>
+      </button>
+      <button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section id="calculator" aria-label="Calculator">
+      <div class="case">
+        <div class="model">FORMA <span>F–01</span><i></i></div>
+        <div class="screen">
+          <div id="expression"></div>
+          <output id="display" aria-label="Display">0</output>
+        </div>
+        <div class="keys">
+          <button data-value="C" aria-label="Clear" class="clear">C</button>
+          <button data-value="Backspace" aria-label="Delete last digit">
+            <svg viewBox="0 0 24 24"><path d="M9 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-7-7zM12 10l4 4m-4 0 4-4"/></svg>
+          </button>
+          <button data-value="%">%</button>
+          <button data-value="÷">÷</button>
+          <button data-value="7">7</button>
+          <button data-value="8">8</button>
+          <button data-value="9">9</button>
+          <button data-value="×">×</button>
+          <button data-value="4">4</button>
+          <button data-value="5">5</button>
+          <button data-value="6">6</button>
+          <button data-value="−">−</button>
+          <button data-value="1">1</button>
+          <button data-value="2">2</button>
+          <button data-value="3">3</button>
+          <button data-value="+">+</button>
+          <button data-value="±" aria-label="Change sign">±</button>
+          <button data-value="0">0</button>
+          <button data-value=".">.</button>
+          <button data-value="=">=</button>
+        </div>
+      </div>
+      <aside class="paper" aria-label="Calculation history">
+        <div class="paper-head">
+          <h2><svg viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg>History</h2>
+          <button id="erase" disabled><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/></svg>Clear</button>
+        </div>
+        <div id="empty">
+          <img src="receipt.svg" alt="" width="126" height="110">
+          <strong>No calculations yet</strong>
+          <span>Your results will appear here.</span>
+        </div>
+        <ol id="history" hidden></ol>
+        <p id="reuse" hidden>Select a result to use it again</p>
+      </aside>
+    </section>
+    <section id="converter" aria-label="Converter" hidden>
+      <form class="case" id="units">
+        <div class="model">FORMA <span>F–02</span><i></i></div>
+        <label for="group">Conversion type</label>
+        <select id="group">
+          <option>Length</option><option>Weight</option><option>Temperature</option><option>Currency</option>
+        </select>
+        <label for="amount">From</label>
+        <div class="pair">
+          <input id="amount" type="text" inputmode="decimal" placeholder="0" value="1" maxlength="25" aria-label="Amount" aria-describedby="error">
+          <select id="from" aria-label="From unit"></select>
+        </div>
+        <div class="swap-row">
+          <small id="error" role="alert"></small>
+          <button type="button" id="swap" aria-label="Swap units" title="Swap units">
+            <svg viewBox="0 0 24 24"><path d="M8 21V3L3 8m13-5v18l5-5"/></svg>
+          </button>
+        </div>
+        <label for="to">To</label>
+        <select id="to"></select>
+        <div class="screen">
+          <div id="result-unit"></div>
+          <output id="result" aria-label="Converted amount"></output>
+        </div>
+      </form>
+      <aside class="paper">
+        <div class="paper-head"><h2>
+          <svg viewBox="0 0 24 24"><path d="M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 18q0-2 2-2h15M8 8h7m-7 4h4"/></svg>
+          Quick reference
+        </h2></div>
+        <ol id="examples"></ol>
+        <p id="rate-note"></p>
+      </aside>
+    </section>
+    <p role="status" id="notice"></p>
+  </main>
+  <dialog aria-labelledby="shortcuts">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="shortcuts">Keyboard shortcuts</h2>
+    <p>Use these in the Calculator tab.</p>
+    <dl>
+      <dt>Enter a number</dt><dd>0–9 &nbsp; .</dd>
+      <dt>Operations</dt><dd>+ &nbsp; − &nbsp; * &nbsp; /</dd>
+      <dt>Calculate</dt><dd>Enter or =</dd>
+      <dt>Delete digit</dt><dd>Backspace</dd>
+      <dt>Clear</dt><dd>Esc or C</dd>
+      <dt>Percentage</dt><dd>%</dd>
+      <dt>Change sign</dt><dd>F9</dd>
+    </dl>
+  </dialog>
+</body>
+</html>
